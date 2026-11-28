@@ -1,36 +1,99 @@
-
-    <div class="compat-strip mt-24">
-      <div class="compat-item"><strong>O-</strong><span>Universal Red Cell Donor</span></div>
-      <div class="compat-item"><strong>O+</strong><span>Donates to O+, A+, B+, AB+</span></div>
-      <div class="compat-item"><strong>A+ / B+</strong><span>Matches Same Group &amp; AB+</span></div>
-      <div class="compat-item"><strong>AB+</strong><span>Universal Plasma / Recipient</span></div>
-    </div>
-
-    <section class="card mt-24">
-      <div class="section-header">
-        <div>
-          <h2>Active Verified Emergency Requests</h2>
-          <p class="hint mb-0">Approved emergency requests with real-time countdown timers and WhatsApp alert sharing.</p>
-        </div>
-        <button type="button" id="refresh-requests-btn" class="btn btn-outline">Refresh Feed</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Donors - LifeFlow Blood Network</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="brand-wrap">
+        <svg class="blood-drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="snow" d="M12 2.5C12 2.5 5 10.6 5 15.3C5 19.2 8.1 22.2 12 22.2C15.9 22.2 19 19.2 19 15.3C19 10.6 12 2.5 12 2.5Z"/>
+        </svg>
+        <a href="index.html" class="brand-name">LifeFlow Blood Network</a>
       </div>
-      <div id="verified-requests-list" class="cards-grid"></div>
+      <a href="register.html" class="donor-register-link">Donor Register</a>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search Donor</a>
+      <a href="request.html">Emergency Request</a>
+      <a href="guide.html">Guide</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <section class="section-block">
+      <h2>
+        <svg class="blood-drop-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="rgb(148, 18, 38)" d="M12 2.5C12 2.5 5 10.6 5 15.3C5 19.2 8.1 22.2 12 22.2C15.9 22.2 19 19.2 19 15.3C19 10.6 12 2.5 12 2.5Z"/>
+        </svg>
+        Search Eligible Donors
+      </h2>
+
+      <div class="card">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="search-group">Blood Group</label>
+            <select id="search-group">
+              <option value="">All Groups</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="search-component">Component</label>
+            <select id="search-component">
+              <option value="">Any Component</option>
+              <option value="Whole Blood">Whole Blood</option>
+              <option value="Platelets">Platelets</option>
+              <option value="Plasma">Plasma</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="search-pincode">Pincode</label>
+            <input type="text" id="search-pincode" placeholder="e.g. 452001">
+          </div>
+
+          <div class="form-field form-btn-col">
+            <button type="button" id="search-btn" class="btn">Search</button>
+          </div>
+        </div>
+
+        <div class="check-line">
+          <input type="checkbox" id="show-resting">
+          <label for="show-resting">Show donors in 90-day recovery period</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>Matching Donors</h2>
+      <div id="donor-results" class="cards-grid"></div>
+    </section>
+
+    <section class="section-block">
+      <h2>Verified Emergency Requests</h2>
+      <div id="search-emergencies" class="cards-grid"></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p><strong>LifeFlow Blood Network</strong> • Blood Donation Finder &amp; Management System</p>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="search.html">Smart Search</a>
-        <a href="guide.html">Why, Facts &amp; Aftercare</a>
-        <a href="register.html">Register</a>
-        <a href="request.html">Emergency</a>
-        <a href="admin.html">Admin</a>
-      </div>
-    </div>
+  <footer>
+    <p>LifeFlow Blood Network - Blood Donor &amp; Emergency Management Project</p>
   </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
