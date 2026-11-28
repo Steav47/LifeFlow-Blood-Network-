@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Prescription Verification | LifeFlow Blood Network</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <path fill="#ffffff" d="M18 3C18 3 7 15.2 7 22.5C7 28.6 11.9 33 18 33C24.1 33 29 28.6 29 22.5C29 15.2 18 3 18 3Z"/>
+            <path fill="#dc2626" d="M16.5 16h3v4.5H24v3h-4.5V28h-3v-4.5H12v-3h4.5V16z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">LifeFlow Blood Network</span>
+          <span class="brand-sub">90-Day Safe Donors • Component Matching • Verified Alerts</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="search.html">Find Donors &amp; Alerts</a>
+        <a class="nav-link" href="guide.html">Why, Facts &amp; Aftercare</a>
+        <a class="nav-link" href="register.html">Donor Register</a>
+        <a class="nav-link" href="request.html">Emergency Request</a>
+        <a class="nav-link active" href="admin.html">Admin Verify</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="subpage-banner">
+    <div class="container">
+      <span class="hero-pill">Verification &amp; Moderation Queue</span>
+      <h2>Admin Prescription &amp; Request Verification</h2>
+      <p>Inspect uploaded hospital prescriptions, filter requests by status, and approve or reject emergency alerts.</p>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>Emergency Request Verification Queue</h2>
+          <p class="hint mb-0">Approved requests immediately appear on the live emergency feed.</p>
+        </div>
+        <div class="admin-controls">
+          <select id="admin-status-filter" aria-label="Filter requests by status">
+            <option value="ALL">All Statuses</option>
+            <option value="Pending">Pending Only</option>
+            <option value="Verified">Verified Only</option>
+            <option value="Rejected">Rejected Only</option>
+          </select>
+          <button id="refresh-admin-btn" class="btn btn-outline">Reload Queue</button>
+        </div>
+      </div>
+      <div id="admin-requests-list" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>LifeFlow Blood Network</strong> • Blood Donation Finder &amp; Management System</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="search.html">Smart Search</a>
+        <a href="guide.html">Why, Facts &amp; Aftercare</a>
+        <a href="register.html">Register</a>
+        <a href="request.html">Emergency</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
