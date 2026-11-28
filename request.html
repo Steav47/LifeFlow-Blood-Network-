@@ -9,7 +9,12 @@
 <body>
   <header>
     <div class="header-left">
-      <a href="index.html" class="brand-name">LifeFlow Blood Network</a>
+      <div class="brand-wrap">
+        <svg class="blood-drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="snow" d="M12 2.5C12 2.5 5 10.6 5 15.3C5 19.2 8.1 22.2 12 22.2C15.9 22.2 19 19.2 19 15.3C19 10.6 12 2.5 12 2.5Z"/>
+        </svg>
+        <a href="index.html" class="brand-name">LifeFlow Blood Network</a>
+      </div>
       <a href="register.html" class="donor-register-link">Donor Register</a>
     </div>
     <nav>
@@ -23,85 +28,88 @@
 
   <main class="main-wrap">
     <section class="section-block">
-      <h2>Submit Emergency Blood Request</h2>
+      <h2>
+        <svg class="blood-drop-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="rgb(148, 18, 38)" d="M12 2.5C12 2.5 5 10.6 5 15.3C5 19.2 8.1 22.2 12 22.2C15.9 22.2 19 19.2 19 15.3C19 10.6 12 2.5 12 2.5Z"/>
+        </svg>
+        Post an Emergency Blood Request
+      </h2>
 
-      <form id="emergency-form" class="card form-box">
-        <div class="form-row">
+      <div class="card form-box">
+        <form id="emergency-form">
           <div class="form-field">
             <label for="patient-name">Patient Name</label>
-            <input type="text" id="patient-name" required placeholder="Patient name">
+            <input type="text" id="patient-name" placeholder="Enter patient name" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="req-group">Required Blood Group</label>
+              <select id="req-group" required>
+                <option value="">Select Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="req-component">Component Needed</label>
+              <select id="req-component" required>
+                <option value="Whole Blood">Whole Blood</option>
+                <option value="Platelets">Platelets</option>
+                <option value="Plasma">Plasma</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="hospital-name">Hospital Name &amp; City</label>
+              <input type="text" id="hospital-name" placeholder="e.g. MY Hospital, Indore" required>
+            </div>
+
+            <div class="form-field">
+              <label for="req-pincode">Pincode</label>
+              <input type="text" id="req-pincode" placeholder="Area pincode" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-phone">Contact Phone</label>
+              <input type="tel" id="contact-phone" placeholder="10-digit contact number" required>
+            </div>
+
+            <div class="form-field">
+              <label for="urgency-hours">Needed Within (Hours)</label>
+              <select id="urgency-hours">
+                <option value="6">6 Hours</option>
+                <option value="12" selected>12 Hours</option>
+                <option value="24">24 Hours</option>
+                <option value="48">48 Hours</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-field">
-            <label for="req-group">Required Blood Group</label>
-            <select id="req-group" required>
-              <option value="">Select Group</option>
-              <option value="A+">A+</option>
-              <option value="A-">A-</option>
-              <option value="B+">B+</option>
-              <option value="B-">B-</option>
-              <option value="O+">O+</option>
-              <option value="O-">O-</option>
-              <option value="AB+">AB+</option>
-              <option value="AB-">AB-</option>
-            </select>
+            <label for="req-notes">Additional Notes (optional)</label>
+            <textarea id="req-notes" rows="3" placeholder="Ward, doctor note, or unit details"></textarea>
           </div>
 
-          <div class="form-field">
-            <label for="req-component">Component</label>
-            <select id="req-component" required>
-              <option value="Whole Blood">Whole Blood</option>
-              <option value="Platelets">Platelets</option>
-              <option value="Plasma">Plasma</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-field">
-            <label for="hospital-name">Hospital Name &amp; City</label>
-            <input type="text" id="hospital-name" required placeholder="Hospital name">
-          </div>
-
-          <div class="form-field">
-            <label for="req-pincode">Pincode</label>
-            <input type="text" id="req-pincode" required placeholder="Pincode">
-          </div>
-
-          <div class="form-field">
-            <label for="contact-phone">Attendant Phone</label>
-            <input type="tel" id="contact-phone" required placeholder="Contact number">
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-field">
-            <label for="urgency-hours">Urgency Window (Hours)</label>
-            <select id="urgency-hours">
-              <option value="6">6 Hours</option>
-              <option value="12" selected>12 Hours</option>
-              <option value="24">24 Hours</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="prescription-file">Prescription / Note</label>
-            <input type="file" id="prescription-file">
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="req-notes">Additional Details</label>
-          <textarea id="req-notes" rows="3" placeholder="Ward number, units needed, or extra note"></textarea>
-        </div>
-
-        <button type="submit" class="btn">Submit for Verification</button>
-        <p id="request-msg" class="msg-text"></p>
-      </form>
+          <button type="submit" class="btn">Submit Emergency Request</button>
+          <p id="request-msg" class="msg-text"></p>
+        </form>
+      </div>
     </section>
 
     <section class="section-block">
-      <h2>Verified Emergency Feed</h2>
+      <h2>Verified Emergency Requests</h2>
       <div id="verified-requests-list" class="cards-grid"></div>
     </section>
   </main>
