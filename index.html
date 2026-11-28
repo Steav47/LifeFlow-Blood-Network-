@@ -1,180 +1,87 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LifeFlow Blood Network | Home</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeFlow Blood Network</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="home">
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="grid-overlay"></div>
-  </div>
-
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="index.html">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="32" height="32">
-            <path fill="#ffffff" d="M18 3C18 3 7 15.2 7 22.5C7 28.6 11.9 33 18 33C24.1 33 29 28.6 29 22.5C29 15.2 18 3 18 3Z"/>
-            <path fill="#dc2626" d="M16.5 16h3v4.5H24v3h-4.5V28h-3v-4.5H12v-3h4.5V16z"/>
-          </svg>
-        </div>
-        <div>
-          <span class="brand-title">LifeFlow Blood Network</span>
-          <span class="brand-sub">90-Day Safe Donors • Component Matching • Verified Alerts</span>
-        </div>
-      </a>
-
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a class="nav-link active" href="index.html">Home</a>
-        <a class="nav-link" href="search.html">Find Donors &amp; Alerts</a>
-        <a class="nav-link" href="guide.html">Why, Facts &amp; Aftercare</a>
-        <a class="nav-link" href="register.html">Donor Register</a>
-        <a class="nav-link" href="request.html">Emergency Request</a>
-        <a class="nav-link" href="admin.html">Admin Verify</a>
-      </nav>
+<body>
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="brand-name">LifeFlow Blood Network</a>
+      <a href="register.html" class="donor-register-link">Donor Register</a>
     </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search Donor</a>
+      <a href="request.html">Emergency Request</a>
+      <a href="guide.html">Guide</a>
+      <a href="admin.html">Admin</a>
+    </nav>
   </header>
 
-  <section class="hero-banner">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <span class="hero-pill">Multi-Page Blood &amp; Component Network</span>
-        <h2>Every Safe Donation Counts — Fast, Verified &amp; Organized</h2>
-        <p>Navigate across dedicated pages to search 90-day eligible donors, learn why blood donation matters, view key facts and post-donation care, register as a donor, or submit prescription-verified emergency requests.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="search.html">Search Eligible Donors</a>
-          <a class="btn btn-outline-light" href="guide.html">Why Donate &amp; Aftercare</a>
-          <a class="btn btn-danger-soft" href="request.html">Post Emergency</a>
-        </div>
-        <div class="hero-badges">
-          <div class="mini-stat">
-            <strong>90 Days</strong>
-            <span>Recovery Safety Window</span>
-          </div>
-          <div class="mini-stat">
-            <strong>3 Components</strong>
-            <span>Whole Blood • Platelets • Plasma</span>
-          </div>
-          <div class="mini-stat">
-            <strong>6 Dedicated Pages</strong>
-            <span>Clean Multi-Page Flow</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-graphic" aria-hidden="true">
-        <svg viewBox="0 0 240 160" class="blood-illustration">
-          <defs>
-            <linearGradient id="bloodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fb7185"/>
-              <stop offset="100%" stop-color="#991b1b"/>
-            </linearGradient>
-          </defs>
-          <circle cx="120" cy="80" r="68" fill="rgba(255,255,255,0.08)" />
-          <path fill="url(#bloodGrad)" d="M120 18C120 18 80 64 80 92C80 114.1 97.9 132 120 132C142.1 132 160 114.1 160 92C160 64 120 18 120 18Z"/>
-          <path fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"
-                d="M68 94 H97 L105 78 L115 110 L125 68 L134 98 L142 94 H172" />
-        </svg>
-      </div>
+  <section class="hero">
+    <h1>Find Safe Donors &amp; Respond to Blood Emergencies Fast</h1>
+    <p>Search eligible donors by blood group, pincode, and component with a 90-day recovery check and verified emergency alerts.</p>
+    <div class="hero-buttons">
+      <a href="search.html" class="btn">Search Donors</a>
+      <a href="request.html" class="btn btn-light">Post Emergency</a>
+      <a href="register.html" class="btn btn-outline">Register as Donor</a>
     </div>
   </section>
 
-  <section class="stats-strip">
-    <div class="container stats-grid">
+  <main class="main-wrap">
+    <section class="stats-row">
       <div class="stat-box">
-        <span class="stat-label">Registered Donors</span>
-        <strong id="stat-total-donors">--</strong>
-      </div>
-      <div class="stat-box">
-        <span class="stat-label">90+ Day Eligible &amp; Available</span>
-        <strong id="stat-eligible-donors">--</strong>
+        <span id="stat-total-donors">0</span>
+        <p>Total Donors</p>
       </div>
       <div class="stat-box">
-        <span class="stat-label">Verified Emergency Alerts</span>
-        <strong id="stat-active-emergencies">--</strong>
+        <span id="stat-eligible-donors">0</span>
+        <p>Eligible Donors</p>
       </div>
       <div class="stat-box">
-        <span class="stat-label">Safe Donation Gap</span>
-        <strong>90 Days</strong>
+        <span id="stat-verified-requests">0</span>
+        <p>Active Emergencies</p>
       </div>
-    </div>
-  </section>
-
-  <main class="container main-content">
-    <section class="card">
-      <div class="card-title-row">
-        <div>
-          <h2>Explore Dedicated Pages</h2>
-          <p class="hint mb-0">Each workflow has its own clean page so users, donors, hospital attendants, and reviewers can focus without clutter.</p>
-        </div>
-      </div>
-
-      <div class="pages-grid">
-        <a class="page-tile" href="search.html">
-          <span class="step-num">Page 01</span>
-          <h3>Find Donors &amp; Live Alerts</h3>
-          <p>Filter 90-day eligible donors by blood group, component, and pincode; toggle availability; view live verified emergency countdowns and WhatsApp share.</p>
-          <span class="tile-cta">Open Search &amp; Feed &rarr;</span>
-        </a>
-
-        <a class="page-tile" href="guide.html">
-          <span class="step-num">Page 02</span>
-          <h3>Why Donate, Facts &amp; Aftercare</h3>
-          <p>Learn why blood donation matters, check key blood donation facts and compatibility, and follow step-by-step post-donation care and recovery guidance.</p>
-          <span class="tile-cta">Read Guide &amp; Care &rarr;</span>
-        </a>
-
-        <a class="page-tile" href="register.html">
-          <span class="step-num">Page 03</span>
-          <h3>Donor Registration</h3>
-          <p>Register as a voluntary donor with component selection, pincode, and last donation date; earn an initial Life Score of 100.</p>
-          <span class="tile-cta">Register Now &rarr;</span>
-        </a>
-
-        <a class="page-tile" href="request.html">
-          <span class="step-num">Page 04</span>
-          <h3>Emergency Blood Request</h3>
-          <p>Submit urgent requests for Whole Blood, Platelets, or Plasma with mandatory doctor prescription upload and 24h/48h urgency window.</p>
-          <span class="tile-cta">Submit Request &rarr;</span>
-        </a>
-
-        <a class="page-tile" href="admin.html">
-          <span class="step-num">Page 05</span>
-          <h3>Admin Prescription Verify</h3>
-          <p>Review uploaded prescriptions, filter requests by Pending, Verified, or Rejected, and approve urgent alerts for the live feed.</p>
-          <span class="tile-cta">Open Admin Queue &rarr;</span>
-        </a>
+      <div class="stat-box">
+        <span id="stat-pending-requests">0</span>
+        <p>Pending Verification</p>
       </div>
     </section>
 
-    <section class="card mt-24 preview-callout">
-      <div class="section-header mb-0">
-        <div>
-          <h2>Why Donate Blood? A Quick Glance Before You Go</h2>
-          <p class="hint mb-0">One donation can be separated into Whole Blood, Platelets, and Plasma to help accident trauma, dengue/platelet patients, and surgery cases—while your body replenishes fluid within 24–48 hours and red cells over the 90-day recovery window.</p>
+    <section class="section-block">
+      <h2>Verified Emergency Requests</h2>
+      <div id="home-emergencies" class="cards-grid"></div>
+    </section>
+
+    <section class="section-block">
+      <h2>Quick Sections</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Search Donor</h3>
+          <p>Filter donors by blood group, component, and pincode while respecting the 90-day rest rule.</p>
+          <a href="search.html" class="btn btn-sm">Open Search</a>
         </div>
-        <a class="btn btn-primary" href="guide.html">Full Facts &amp; Aftercare</a>
+        <div class="card">
+          <h3>Donor Register</h3>
+          <p>Add your profile, blood group, supported components, and last donation date.</p>
+          <a href="register.html" class="btn btn-sm">Register Now</a>
+        </div>
+        <div class="card">
+          <h3>Donation &amp; Aftercare Guide</h3>
+          <p>Read eligibility rules, blood group compatibility, and post-donation care tips.</p>
+          <a href="guide.html" class="btn btn-sm">Read Guide</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p><strong>LifeFlow Blood Network</strong> • Blood Donation Finder &amp; Management System</p>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="search.html">Smart Search</a>
-        <a href="guide.html">Why, Facts &amp; Aftercare</a>
-        <a href="register.html">Register</a>
-        <a href="request.html">Emergency</a>
-        <a href="admin.html">Admin</a>
-      </div>
-    </div>
+  <footer>
+    <p>LifeFlow Blood Network - Blood Donor &amp; Emergency Management Project</p>
   </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
