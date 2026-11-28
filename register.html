@@ -1,125 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Donor Registration | LifeFlow Blood Network</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Register - LifeFlow Blood Network</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="register">
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="grid-overlay"></div>
-  </div>
-
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="index.html">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="32" height="32">
-            <path fill="#ffffff" d="M18 3C18 3 7 15.2 7 22.5C7 28.6 11.9 33 18 33C24.1 33 29 28.6 29 22.5C29 15.2 18 3 18 3Z"/>
-            <path fill="#dc2626" d="M16.5 16h3v4.5H24v3h-4.5V28h-3v-4.5H12v-3h4.5V16z"/>
-          </svg>
-        </div>
-        <div>
-          <span class="brand-title">LifeFlow Blood Network</span>
-          <span class="brand-sub">90-Day Safe Donors • Component Matching • Verified Alerts</span>
-        </div>
-      </a>
-
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="search.html">Find Donors &amp; Alerts</a>
-        <a class="nav-link" href="guide.html">Why, Facts &amp; Aftercare</a>
-        <a class="nav-link active" href="register.html">Donor Register</a>
-        <a class="nav-link" href="request.html">Emergency Request</a>
-        <a class="nav-link" href="admin.html">Admin Verify</a>
-      </nav>
+<body>
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="brand-name">LifeFlow Blood Network</a>
+      <a href="register.html" class="donor-register-link">Donor Register</a>
     </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search Donor</a>
+      <a href="request.html">Emergency Request</a>
+      <a href="guide.html">Guide</a>
+      <a href="admin.html">Admin</a>
+    </nav>
   </header>
 
-  <section class="subpage-banner">
-    <div class="container">
-      <span class="hero-pill">Voluntary Donor Onboarding</span>
-      <h2>Register as a Blood &amp; Component Donor</h2>
-      <p>Donors with 90+ days since their last donation appear in active searches. New donors start with <strong>100 Life Score</strong>.</p>
-    </div>
-  </section>
+  <main class="main-wrap">
+    <section class="section-block">
+      <h2>Register as a Blood Donor</h2>
 
-  <main class="container main-content">
-    <div class="card narrow-card">
-      <h2>Donor Registration Form</h2>
-      <form id="register-form" class="form-stack">
-        <div>
-          <label for="reg-name">Full Name</label>
-          <input type="text" id="reg-name" name="name" required placeholder="Enter full name" />
+      <form id="donor-form" class="card form-box">
+        <div class="form-field">
+          <label for="donor-name">Full Name</label>
+          <input type="text" id="donor-name" required placeholder="Enter your name">
         </div>
 
-        <div class="grid-2">
-          <div>
-            <label for="reg-phone">Phone Number</label>
-            <input type="text" id="reg-phone" name="phone" required placeholder="10-digit mobile number" />
+        <div class="form-row">
+          <div class="form-field">
+            <label for="donor-phone">Phone Number</label>
+            <input type="tel" id="donor-phone" required placeholder="10-digit mobile number">
           </div>
-          <div>
-            <label for="reg-blood">Blood Group</label>
-            <select id="reg-blood" name="blood_group" required>
-              <option value="O+">O+</option>
-              <option value="O-">O-</option>
+
+          <div class="form-field">
+            <label for="donor-group">Blood Group</label>
+            <select id="donor-group" required>
+              <option value="">Select Group</option>
               <option value="A+">A+</option>
               <option value="A-">A-</option>
               <option value="B+">B+</option>
               <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
               <option value="AB+">AB+</option>
               <option value="AB-">AB-</option>
             </select>
           </div>
-        </div>
 
-        <div class="grid-2">
-          <div>
-            <label for="reg-pincode">Pincode</label>
-            <input type="text" id="reg-pincode" name="pincode" required placeholder="6-digit pincode (e.g. 462001)" maxlength="6" />
-          </div>
-          <div>
-            <label for="reg-city">City</label>
-            <input type="text" id="reg-city" name="city" required placeholder="e.g. Bhopal" />
+          <div class="form-field">
+            <label for="donor-pincode">Pincode</label>
+            <input type="text" id="donor-pincode" required placeholder="Area pincode">
           </div>
         </div>
 
-        <div>
-          <label for="reg-last-date">Last Donation Date</label>
-          <input type="date" id="reg-last-date" name="last_donation_date" required />
-        </div>
-
-        <div>
+        <div class="form-field">
           <label>Components You Can Donate</label>
-          <div class="checkbox-row">
-            <label class="chip-check"><input type="checkbox" name="components" value="Whole Blood" checked /> Whole Blood</label>
-            <label class="chip-check"><input type="checkbox" name="components" value="Platelets" /> Platelets</label>
-            <label class="chip-check"><input type="checkbox" name="components" value="Plasma" /> Plasma</label>
+          <div class="inline-checks">
+            <label><input type="checkbox" name="component" value="Whole Blood" checked> Whole Blood</label>
+            <label><input type="checkbox" name="component" value="Platelets"> Platelets</label>
+            <label><input type="checkbox" name="component" value="Plasma"> Plasma</label>
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">Register Donor</button>
+        <div class="form-field">
+          <label for="last-donation">Last Donation Date (optional)</label>
+          <input type="date" id="last-donation">
+        </div>
+
+        <div class="check-line">
+          <input type="checkbox" id="donor-agree" required>
+          <label for="donor-agree">I confirm I meet basic donation health rules and can be contacted during need.</label>
+        </div>
+
+        <button type="submit" class="btn">Save Donor Profile</button>
+        <p id="donor-msg" class="msg-text"></p>
       </form>
-      <div id="register-status" class="status-msg" role="status" aria-live="polite"></div>
-    </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p><strong>LifeFlow Blood Network</strong> • Blood Donation Finder &amp; Management System</p>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="search.html">Smart Search</a>
-        <a href="guide.html">Why, Facts &amp; Aftercare</a>
-        <a href="register.html">Register</a>
-        <a href="request.html">Emergency</a>
-        <a href="admin.html">Admin</a>
-      </div>
-    </div>
+  <footer>
+    <p>LifeFlow Blood Network - Blood Donor &amp; Emergency Management Project</p>
   </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
