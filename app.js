@@ -1,5 +1,5 @@
-const DONORS_KEY = "lifeflow_donors_v1";
-const REQUESTS_KEY = "lifeflow_requests_v1";
+const DONORS_KEY = "lifeflow_donors_v2";
+const REQUESTS_KEY = "lifeflow_requests_v2";
 
 function hoursAgoIso(hours) {
   return new Date(Date.now() - hours * 3600 * 1000).toISOString();
@@ -92,6 +92,35 @@ function saveRequests(list) {
   localStorage.setItem(REQUESTS_KEY, JSON.stringify(list));
 }
 
+function cleanPhone(rawPhone) {
+  return String(rawPhone || "").replace(/\D/g, "");
+}
+
+function isValidPhone(rawPhone) {
+  const digits = cleanPhone(rawPhone);
+  return /^[6-9]\d{9}$/.test(digits);
+}
+
+function handleCallClick(event, rawPhone, msgId) {
+  const digits = cleanPhone(rawPhone);
+  const msgEl = msgId ? document.getElementById(msgId) : null;
+
+  if (!/^[6-9]\d{9}$/.test(digits)) {
+    event.preventDefault();
+    if (msgEl) {
+      msgEl.textContent = "Invalid or unverified contact number. Call blocked for safety.";
+    } else {
+      alert("Invalid or unverified contact number. Call blocked for safety.");
+    }
+    return false;
+  }
+
+  if (msgEl) {
+    msgEl.textContent = `Dialing verified contact: +91 ${digits}`;
+  }
+  return true;
+}
+
 function daysSince(dateStr) {
   if (!dateStr) return 999;
   const diff = Date.now() - new Date(dateStr).getTime();
@@ -103,7 +132,9 @@ function isEligible(donor) {
 }
 
 function formatCountdown(deadlineStr) {
-  const diff = new Date(deadlineStr).getTime() - Date.now();
+  const timeVal = new Date(deadlineStr).getTime();
+  if (Number.isNaN(timeVal)) return "Active";
+  const diff = timeVal - Date.now();
   if (diff <= 0) return "Expired";
   const totalMins = Math.floor(diff / 60000);
   const hrs = Math.floor(totalMins / 60);
@@ -112,13 +143,26 @@ function formatCountdown(deadlineStr) {
 }
 
 function whatsappLink(req) {
-  const text = `URGENT BLOOD NEED: ${req.bloodGroup} (${req.component}) for ${req.patientName} at ${req.hospital} (${req.pincode}). Contact: ${req.phone}`;
+  const digits = cleanPhone(req.phone);
+  const contactText = digits ? `+91 ${digits}` : "Not provided";
+  const text = `VERIFIED BLOOD NEED (${req.bloodGroup} - ${req.component}) for ${req.patientName} at ${req.hospital} (${req.pincode}). Contact: ${contactText}`;
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
 function renderRequestCard(req, isAdmin) {
   const div = document.createElement("div");
   div.className = "item-card";
+
+  const groupText = req.bloodGroup || "Blood";
+  const compText = req.component || "Whole Blood";
+  const nameText = req.patientName || "Patient";
+  const hospitalText = req.hospital || "Hospital";
+  const pinText = req.pincode || "";
+  const digits = cleanPhone(req.phone);
+  const phoneDisplay = digits ? `+91 ${digits}` : "Not available";
+  const statusText = req.status || "verified";
+  const callHref = digits ? `tel:+91${digits}` : "#";
+  const callWarnId = `call-warn-${req.id}-${isAdmin ? "admin" : "pub"}`;
 
   let adminButtons = "";
   if (isAdmin) {
@@ -132,17 +176,21 @@ function renderRequestCard(req, isAdmin) {
   }
 
   div.innerHTML = `
-    <span class="badge">${req.bloodGroup} - ${req.component}</span>
-    <h3>${req.patientName}</h3>
-    <p><strong>Hospital:</strong> ${req.hospital} (${req.pincode})</p>
-    <p><strong>Contact:</strong> ${req.phone}</p>
-    <p><strong>Status:</strong> ${req.status}</p>
+    <div>
+      <span class="badge">${groupText} - ${compText}</span>
+      ${statusText === "verified" ? `<span class="verified-tag">Verified</span>` : ""}
+    </div>
+    <h3>${nameText}</h3>
+    <p><strong>Hospital:</strong> ${hospitalText}${pinText ? ` (${pinText})` : ""}</p>
+    <p><strong>Contact:</strong> ${phoneDisplay}</p>
+    <p><strong>Status:</strong> ${statusText}</p>
     ${req.notes ? `<p><strong>Note:</strong> ${req.notes}</p>` : ""}
     <div class="timer-box">Time Left: ${formatCountdown(req.deadline)}</div>
     <div class="action-row">
-      <a class="btn btn-sm" href="tel:${req.phone}">Call</a>
+      <a class="btn btn-sm" href="${callHref}" onclick="return handleCallClick(event, '${digits}', '${callWarnId}')">Call Now</a>
       <a class="btn btn-sm btn-light-border" target="_blank" href="${whatsappLink(req)}">WhatsApp</a>
     </div>
+    <p id="${callWarnId}" class="warn-text"></p>
     ${adminButtons}
   `;
   return div;
@@ -219,6 +267,10 @@ function initSearchPage() {
     list.forEach((d) => {
       const ok = isEligible(d);
       const ago = daysSince(d.lastDonation);
+      const digits = cleanPhone(d.phone);
+      const callHref = digits ? `tel:+91${digits}` : "#";
+      const warnId = `donor-call-warn-${d.id}`;
+
       const card = document.createElement("div");
       card.className = "item-card";
       card.innerHTML = `
@@ -227,11 +279,25 @@ function initSearchPage() {
         <p><strong>Pincode:</strong> ${d.pincode}</p>
         <p><strong>Components:</strong> ${d.components.join(", ")}</p>
         <p><strong>Eligibility:</strong> ${ok ? "Eligible" : `Resting (${ago} days since last donation)`}</p>
-        <p><strong>Phone:</strong> ${d.phone}</p>
-        <a class="btn btn-sm" href="tel:${d.phone}">Call Donor</a>
+        <p><strong>Phone:</strong> ${digits ? `+91 ${digits}` : "Not available"}</p>
+        <div class="action-row">
+          <a class="btn btn-sm" href="${callHref}" onclick="return handleCallClick(event, '${digits}', '${warnId}')">Call Donor</a>
+        </div>
+        <p id="${warnId}" class="warn-text"></p>
       `;
       resultsEl.appendChild(card);
     });
+  }
+
+  const emerBox = document.getElementById("search-emergencies");
+  if (emerBox) {
+    const verified = getRequests().filter((r) => r.status === "verified");
+    emerBox.innerHTML = "";
+    if (verified.length === 0) {
+      emerBox.innerHTML = "<p>No verified emergency requests right now.</p>";
+    } else {
+      verified.forEach((req) => emerBox.appendChild(renderRequestCard(req, false)));
+    }
   }
 
   btn.addEventListener("click", runSearch);
@@ -245,6 +311,15 @@ function initRegisterPage() {
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    const rawPhone = document.getElementById("donor-phone").value.trim();
+    const msgEl = document.getElementById("donor-msg");
+
+    if (!isValidPhone(rawPhone)) {
+      msgEl.style.color = "rgb(155, 32, 32)";
+      msgEl.textContent = "Please enter a valid 10-digit mobile number starting with 6-9.";
+      return;
+    }
+
     const checkedComps = Array.from(document.querySelectorAll('input[name="component"]:checked')).map(
       (el) => el.value
     );
@@ -254,7 +329,7 @@ function initRegisterPage() {
     const newDonor = {
       id: Date.now(),
       name: document.getElementById("donor-name").value.trim(),
-      phone: document.getElementById("donor-phone").value.trim(),
+      phone: cleanPhone(rawPhone),
       bloodGroup: document.getElementById("donor-group").value,
       pincode: document.getElementById("donor-pincode").value.trim(),
       components: comps,
@@ -265,7 +340,8 @@ function initRegisterPage() {
     list.push(newDonor);
     saveDonors(list);
 
-    document.getElementById("donor-msg").textContent = "Donor registered successfully.";
+    msgEl.style.color = "rgb(22, 110, 52)";
+    msgEl.textContent = "Donor registered successfully with verified contact number.";
     form.reset();
   });
 }
@@ -288,6 +364,15 @@ function initRequestPage() {
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      const rawPhone = document.getElementById("contact-phone").value.trim();
+      const msgEl = document.getElementById("request-msg");
+
+      if (!isValidPhone(rawPhone)) {
+        msgEl.style.color = "rgb(155, 32, 32)";
+        msgEl.textContent = "Please enter a valid 10-digit contact number starting with 6-9.";
+        return;
+      }
+
       const hrs = Number(document.getElementById("urgency-hours").value || 12);
 
       const newReq = {
@@ -297,7 +382,7 @@ function initRequestPage() {
         component: document.getElementById("req-component").value,
         hospital: document.getElementById("hospital-name").value.trim(),
         pincode: document.getElementById("req-pincode").value.trim(),
-        phone: document.getElementById("contact-phone").value.trim(),
+        phone: cleanPhone(rawPhone),
         notes: document.getElementById("req-notes").value.trim(),
         status: "pending",
         deadline: hoursFromNowIso(hrs)
@@ -307,8 +392,9 @@ function initRequestPage() {
       all.push(newReq);
       saveRequests(all);
 
-      document.getElementById("request-msg").textContent =
-        "Request submitted. It will show on the public feed once verified in Admin.";
+      msgEl.style.color = "rgb(22, 110, 52)";
+      msgEl.textContent =
+        "Request submitted with valid phone check. It will appear publicly after Admin verification.";
       form.reset();
       renderVerified();
     });
@@ -336,12 +422,13 @@ function renderAdminPage() {
     donorBox.innerHTML = "<p>No donors found.</p>";
   } else {
     donors.forEach((d) => {
+      const digits = cleanPhone(d.phone);
       const card = document.createElement("div");
       card.className = "item-card";
       card.innerHTML = `
         <span class="badge">${d.bloodGroup}</span>
         <h3>${d.name}</h3>
-        <p><strong>Phone:</strong> ${d.phone}</p>
+        <p><strong>Phone:</strong> ${digits ? `+91 ${digits}` : "Not available"}</p>
         <p><strong>Pincode:</strong> ${d.pincode}</p>
         <p><strong>Status:</strong> ${isEligible(d) ? "Eligible" : "Resting"}</p>
         <button type="button" class="btn btn-sm btn-outline-dark" onclick="deleteDonor(${d.id})">Remove</button>
