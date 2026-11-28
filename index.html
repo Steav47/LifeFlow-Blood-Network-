@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -9,7 +9,12 @@
 <body>
   <header>
     <div class="header-left">
-      <a href="index.html" class="brand-name">LifeFlow Blood Network</a>
+      <div class="brand-wrap">
+        <svg class="blood-drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="snow" d="M12 2.5C12 2.5 5 10.6 5 15.3C5 19.2 8.1 22.2 12 22.2C15.9 22.2 19 19.2 19 15.3C19 10.6 12 2.5 12 2.5Z"/>
+        </svg>
+        <a href="index.html" class="brand-name">LifeFlow Blood Network</a>
+      </div>
       <a href="register.html" class="donor-register-link">Donor Register</a>
     </div>
     <nav>
@@ -22,16 +27,29 @@
   </header>
 
   <section class="hero">
+    <div class="hero-badge">
+      <svg class="blood-drop-sm" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="snow" d="M12 2.5C12 2.5 5 10.6 5 15.3C5 19.2 8.1 22.2 12 22.2C15.9 22.2 19 19.2 19 15.3C19 10.6 12 2.5 12 2.5Z"/>
+      </svg>
+      Verified Blood Donor &amp; Emergency Network
+    </div>
     <h1>Find Safe Donors &amp; Respond to Blood Emergencies Fast</h1>
-    <p>Search eligible donors by blood group, pincode, and component with a 90-day recovery check and verified emergency alerts.</p>
+    <p>Search eligible donors by blood group, pincode, and component with a 90-day recovery check, valid 10-digit call verification, and admin-approved alerts.</p>
     <div class="hero-buttons">
-      <a href="search.html" class="btn">Search Donors</a>
-      <a href="request.html" class="btn btn-light">Post Emergency</a>
+      <a href="search.html" class="btn btn-light">Search Donors</a>
+      <a href="request.html" class="btn">Post Emergency</a>
       <a href="register.html" class="btn btn-outline">Register as Donor</a>
     </div>
   </section>
 
   <main class="main-wrap">
+    <div class="trust-strip">
+      <svg class="blood-drop-sm" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="rgb(148, 18, 38)" d="M12 2.5C12 2.5 5 10.6 5 15.3C5 19.2 8.1 22.2 12 22.2C15.9 22.2 19 19.2 19 15.3C19 10.6 12 2.5 12 2.5Z"/>
+      </svg>
+      <span><strong>Anti-Fraud &amp; Safety Check:</strong> Only admin-verified emergency requests are highlighted publicly, and numbers are validated before dialing. Never pay money for blood.</span>
+    </div>
+
     <section class="stats-row">
       <div class="stat-box">
         <span id="stat-total-donors">0</span>
@@ -52,29 +70,13 @@
     </section>
 
     <section class="section-block">
-      <h2>Verified Emergency Requests</h2>
+      <h2>
+        <svg class="blood-drop-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="rgb(148, 18, 38)" d="M12 2.5C12 2.5 5 10.6 5 15.3C5 19.2 8.1 22.2 12 22.2C15.9 22.2 19 19.2 19 15.3C19 10.6 12 2.5 12 2.5Z"/>
+        </svg>
+        Verified Emergency Requests
+      </h2>
       <div id="home-emergencies" class="cards-grid"></div>
-    </section>
-
-    <section class="section-block">
-      <h2>Quick Sections</h2>
-      <div class="cards-grid">
-        <div class="card">
-          <h3>Search Donor</h3>
-          <p>Filter donors by blood group, component, and pincode while respecting the 90-day rest rule.</p>
-          <a href="search.html" class="btn btn-sm">Open Search</a>
-        </div>
-        <div class="card">
-          <h3>Donor Register</h3>
-          <p>Add your profile, blood group, supported components, and last donation date.</p>
-          <a href="register.html" class="btn btn-sm">Register Now</a>
-        </div>
-        <div class="card">
-          <h3>Donation &amp; Aftercare Guide</h3>
-          <p>Read eligibility rules, blood group compatibility, and post-donation care tips.</p>
-          <a href="guide.html" class="btn btn-sm">Read Guide</a>
-        </div>
-      </div>
     </section>
   </main>
 
